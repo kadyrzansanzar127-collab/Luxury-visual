@@ -5,7 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: for f in *.zip; do unzip -o "$f"; done
+        with:
+          fetch-depth: 0
+      - name: Unzip newest zip
+        run: |
+          f=$(git log --name-only --pretty=format: --diff-filter=AM -- '*.zip' | grep -v '^$' | head -1)
+          echo "Используем архив: $f"
+          unzip -o "$f"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
